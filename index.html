@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solo Leveling System</title>
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#05070f">
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <h1 class="title">SOLO LEVELING SYSTEM</h1>
+  <div class="system-pill">SYSTEM ACTIVE</div>
+
+  <!-- AVATAR -->
+  <div class="avatar-wrapper glow pulse">
+    <div class="avatar-ring"></div>
+    <img id="avatarImage" />
+    <input type="file" id="avatarInput" accept="image/*" hidden />
+  </div>
+
+  <!-- TITLE -->
+  <h2 id="playerTitle" class="pulse">Unawakened</h2>
+  <p id="rankText">Rank E · Level <span id="levelText">1</span></p>
+
+  <!-- META -->
+  <div class="meta">
+    <div><strong>E</strong><br/>Rank</div>
+    <div><strong id="titleMeta">Unawakened</strong><br/>Title</div>
+    <div><strong>Normal</strong><br/>Mode</div>
+    <div><strong>Normal</strong><br/>Status</div>
+  </div>
+
+  <!-- STATS + LEVEL -->
+  <div class="grid">
+
+    <div class="card pulse">
+      <h3>ATTRIBUTES</h3>
+
+      <div class="attr">STR <div class="bar"><div id="strBar"></div></div> <span id="strVal">10</span></div>
+      <div class="attr">AGI <div class="bar"><div id="agiBar"></div></div> <span id="agiVal">10</span></div>
+      <div class="attr">INT <div class="bar"><div id="intBar"></div></div> <span id="intVal">10</span></div>
+      <div class="attr">VIT <div class="bar"><div id="vitBar"></div></div> <span id="vitVal">10</span></div>
+      <div class="attr">WILL <div class="bar"><div id="willBar"></div></div> <span id="willVal">10</span></div>
+    </div>
+
+    <div class="card pulse">
+      <h3>LEVEL</h3>
+      <div class="level-ring">
+        <svg width="180" height="180">
+          <circle cx="90" cy="90" r="80" />
+          <circle cx="90" cy="90" r="80" id="xpRing"/>
+        </svg>
+        <div class="level-center">
+          <strong id="levelCenter">1</strong>
+          <span>LEVEL</span>
+          <span id="xpText">XP 0 / 100</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DAILY QUESTS -->
+  <div class="card pulse">
+    <h3>DAILY SYSTEM QUESTS</h3>
+    <div id="dailyList"></div>
+
+    <button id="addQuestBtn">+ Add Daily Quest</button>
+    <p id="questCount">Daily Quests: 0 / 15</p>
+  </div>
+
+  <!-- TIMER -->
+  <div class="card pulse">
+    <h3>DAILY RESET</h3>
+    <p id="resetTimer">Loading...</p>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/daily.js"></script>
+  <script src="js/timer.js"></script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("./sw.js")
+        .then(() => console.log("Service Worker registered"))
+        .catch(err => console.error("SW registration failed", err));
+    });
+  }
+</script>
+<!-- Quest Options Modal -->
+<div id="questModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Quest Options</h3>
+    <input id="editQuestInput" type="text" placeholder="Edit quest name" />
+    <div class="modal-buttons">
+      <button id="saveQuestEdit">Save</button>
+      <button id="deleteQuest">Delete</button>
+      <button id="cancelQuestEdit">Cancel</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
